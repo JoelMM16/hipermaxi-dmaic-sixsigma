@@ -10,7 +10,7 @@ function recommendationFor(falla = {}) {
     "Medio ambiente": "Planificar riesgos externos como cambios economicos, legales o burocraticos."
   };
   if (categoryRules[falla.categoria6M]) rules.push(categoryRules[falla.categoria6M]);
-  return rules.length ? rules : ["Mantener seguimiento, registrar evidencia y revisar recurrencia mensual."];
+  return rules.length ? rules : ["Mantener seguimiento, registrar control y revisar recurrencia mensual."];
 }
 
 module.exports = { recommendationFor };

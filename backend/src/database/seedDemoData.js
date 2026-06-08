@@ -94,7 +94,7 @@ const erroresDetectadosDemo = [
     demora: 10,
     categoria6M: "Materiales",
     causa: "Proveedor entrego lote sin validacion de color ni ficha de control.",
-    correctiva: "Retener lote, solicitar reposicion y actualizar evidencia fotografica.",
+    correctiva: "Retener lote, solicitar reposicion y actualizar registro de control.",
     preventiva: "Validar tono, gramaje y lote antes de liberar material a produccion."
   },
   {
@@ -209,7 +209,7 @@ function seedDemoData({ reset = false } = {}) {
       orden: index + 1,
       responsable: ["Ventas", "Produccion", "Compras", "Diseno", "Corte", "Maquila", "Bordado", "Calidad", "Logistica"][index],
       activo: 1,
-      recomendaciones: "Aplicar checklist de avance, evidencia y responsable asignado."
+      recomendaciones: "Aplicar checklist de avance, control y responsable asignado."
     }));
   });
 
@@ -293,7 +293,7 @@ function seedDemoData({ reset = false } = {}) {
       etapa: base[0],
       fallaRelacionada: base[1],
       causa: "Causa recurrente detectada en la gestion.",
-      procedimientoPreventivo: "Verificar requisitos, materiales, responsables y evidencias antes de liberar la etapa.",
+      procedimientoPreventivo: "Verificar requisitos, materiales, responsables y controles antes de liberar la etapa.",
       procedimientoCorrectivo: "Detener avance del pedido afectado, corregir la falla y registrar accion.",
       responsable: ["Calidad", "Produccion", "Compras", "Logistica"][index % 4],
       indicadorControl: "Pedidos sin reproceso",
@@ -336,7 +336,7 @@ function seedShowcaseAnalysis() {
       accionPreventiva: error.preventiva,
       estado: error.gravedad >= 8 ? "pendiente" : "en revision",
       fechaRegistro: `2026-0${(index % 5) + 3}-${String(10 + index).padStart(2, "0")}`,
-      originalJson: JSON.stringify({ origen: "carga inteligente demo", archivo: "Datos_Prueba_Empresa_Textil_QualityDataAI.xlsx" })
+      originalJson: JSON.stringify({ origen: "demo estadistico", fuente: "Datos_Prueba_Hipermaxi_DMAIC.xlsx" })
     });
     insert("gastos", {
       gestion,
@@ -347,8 +347,8 @@ function seedShowcaseAnalysis() {
       monto: error.frecuencia * error.costoEstimado,
       fecha: `2026-0${(index % 5) + 3}-${String(10 + index).padStart(2, "0")}`,
       responsable: ["Calidad", "Produccion", "Compras", "Logistica"][index % 4],
-      observaciones: "Dato detectado por carga inteligente demo.",
-      originalJson: JSON.stringify({ origen: "carga inteligente demo" })
+      observaciones: "Dato estadistico demo.",
+      originalJson: JSON.stringify({ origen: "demo estadistico" })
     });
     insert("control_calidad", {
       gestion,
@@ -383,7 +383,7 @@ function seedShowcaseAnalysis() {
       cantidadPrendas: pedido.cantidadPrendas,
       estado: pedido.estado,
       etapaActual: pedido.etapaActual,
-      observaciones: "Pedido usado para analisis demo de carga inteligente."
+      observaciones: "Pedido usado para analisis demo DMAIC."
     })),
     etapasDetectadas: [...new Set(erroresDetectadosDemo.map((e) => e.etapa))],
     fallasDetectadas: erroresDetectadosDemo,
@@ -408,7 +408,7 @@ function seedShowcaseAnalysis() {
     gastosDetectados: 7,
     resumenIa: preview.resumen,
     errores: "",
-    originalJson: JSON.stringify({ archivos: ["Datos_Prueba_Empresa_Textil_QualityDataAI.xlsx", "Documento_Prueba_Empresa_Textil_QualityDataAI.docx"] })
+    originalJson: JSON.stringify({ fuentes: ["Datos_Prueba_Hipermaxi_DMAIC.xlsx", "Reporte_Prueba_Hipermaxi_DMAIC.docx"] })
   });
   insert("resultados_ia", {
     gestion,
